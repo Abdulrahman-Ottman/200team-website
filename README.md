@@ -35,7 +35,6 @@ Search `index.html` for `[` to find them all:
 
 - In the contact section: `[963XXXXXXXXX]` (WhatsApp, digits only in the link), `[+963 XXX XXX XXX]` (the number as shown), and `[your-page]` for Facebook and LinkedIn
 - The three client reviews: `[Client name]`, `[Role, Company]` and the bracketed text. Only publish real words from real clients, with their permission. Change the letter in each avatar circle to the client's initial. Delete any review you don't have yet; the cards fill the row either way.
-- `[your payment methods]` in the FAQ
 
 The FAQ answers are demo content. Change them to match your real work. The two projects (Dental Plus and Bazar) are real. To show a tech stack or client name on one, add `<ul class="tags"><li>…</li></ul>` or `<p class="case-meta">…</p>` under its feature list.
 
