@@ -1,0 +1,694 @@
+<!doctype html>
+<!--
+  ================================================================
+  200Team · فريق 200 — Company website
+  ----------------------------------------------------------------
+  HOW TO EDIT
+  • Every piece of text appears twice, side by side:
+        <span lang="en">English text</span>
+        <span lang="ar">النص العربي</span>
+    Edit both. The language button shows one and hides the other.
+  • Each section starts with a big comment block:  SECTION: NAME
+  • Anything in [square brackets] is a placeholder — replace it.
+  • Colours and fonts live at the top of assets/css/style.css.
+  • Full guide: README.md
+  ================================================================
+-->
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Page title and description in both languages (the script swaps them) -->
+  <title data-en="200Team — Software engineering team" data-ar="فريق 200 — فريق هندسة برمجيات">200Team — Software engineering team</title>
+  <meta name="description"
+        data-en="200Team builds web platforms, mobile apps and business systems for companies in the region and beyond."
+        data-ar="فريق 200 يبني منصات الويب وتطبيقات الجوال وأنظمة الأعمال للشركات في المنطقة وخارجها."
+        content="200Team builds web platforms, mobile apps and business systems for companies in the region and beyond.">
+
+  <!-- Social sharing preview (replace the URL with your domain) -->
+  <meta property="og:title" content="200Team — Software engineering team">
+  <meta property="og:description" content="Web platforms, mobile apps and business systems. Built in Syria.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://200team.tech/">
+  <meta name="theme-color" content="#0C1A45">
+  <meta name="color-scheme" content="light">
+
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+
+  <!-- Fonts are self-hosted in assets/fonts (no outside requests).
+       The two used above the fold are preloaded. -->
+  <link rel="preload" href="assets/fonts/sora-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <!-- Sets the language before the page paints (no flicker) -->
+  <script>
+    (function () {
+      var d = document.documentElement, l = new URLSearchParams(location.search).get("lang");
+      try { l = l || localStorage.getItem("200team-lang"); } catch (e) {}
+      l = l || ((navigator.language || "").toLowerCase().indexOf("ar") === 0 ? "ar" : "en");
+      if (l === "ar") { d.lang = "ar"; d.dir = "rtl"; }
+      d.className += " js";
+      // Logo intro: once per visit, skipped if the visitor prefers less motion
+      try {
+        var calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (!calm && !sessionStorage.getItem("200team-intro")) {
+          d.className += " has-intro";
+          sessionStorage.setItem("200team-intro", "1");
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <script src="assets/js/main.js" defer></script>
+</head>
+<body>
+
+<!-- Shared shape of the word "Team" in the logo (used three times below) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs><path id="logo-word" d="M334.8 108V25.8H353.4V108ZM307 28.4V12H381.2V28.4Z M420.6 110.5Q411.4 110.5 404.5 107.3Q397.6 104.2 393.1 98.9Q388.6 93.5 386.3 87Q384 80.4 384 73.5V71Q384 63.9 386.3 57.3Q388.6 50.7 393.1 45.5Q397.6 40.3 404.3 37.2Q411 34.1 419.9 34.1Q431.4 34.1 439.3 39.2Q447.1 44.2 451 52.4Q455 60.7 455 70.1V76.7H391.7V65.5H443.5L437.9 71Q437.9 64.2 435.9 59.3Q433.9 54.5 429.9 51.8Q425.9 49.2 419.9 49.2Q413.8 49.2 409.6 52Q405.4 54.7 403.2 59.9Q401.1 65.1 401.1 72.4Q401.1 79.1 403.2 84.3Q405.3 89.5 409.6 92.4Q413.9 95.4 420.6 95.4Q427.4 95.4 431.6 92.7Q435.8 90 437 86H453.8Q452.2 93.4 447.7 98.9Q443.3 104.4 436.4 107.5Q429.5 110.5 420.6 110.5Z M507.6 108V86.8H504.5V63.3Q504.5 57.1 501.5 54.1Q498.5 51.1 492.2 51.1Q488.9 51.1 484.3 51.2Q479.7 51.3 475 51.5Q470.4 51.7 466.7 52V36.5Q469.7 36.2 473.5 35.9Q477.3 35.7 481.3 35.6Q485.3 35.5 488.9 35.5Q499.9 35.5 507.2 38.4Q514.5 41.3 518.3 47.5Q522 53.7 522 63.7V108ZM484.6 109.8Q476.8 109.8 470.9 107.1Q465.1 104.3 461.9 99.2Q458.7 94.1 458.7 86.8Q458.7 78.9 462.5 73.9Q466.4 68.9 473.4 66.4Q480.5 63.9 490 63.9H506.5V74.9H489.7Q483.4 74.9 480 78Q476.7 81 476.7 85.9Q476.7 90.8 480 93.8Q483.4 96.8 489.7 96.8Q493.5 96.8 496.7 95.4Q499.9 94.1 502.1 90.7Q504.3 87.4 504.5 81.6L509 86.7Q508.4 94.2 505.4 99.3Q502.4 104.4 497.2 107.1Q492.1 109.8 484.6 109.8Z M535.7 108V36.6H550.2V67.2H548.9Q548.9 56.4 551.6 49.2Q554.4 41.9 559.8 38.1Q565.3 34.4 573.5 34.4H574.2Q582.5 34.4 588 38.1Q593.4 41.9 596.1 49.2Q598.8 56.4 598.8 67.2H594.2Q594.2 56.4 597.1 49.2Q599.9 41.9 605.3 38.1Q610.8 34.4 619 34.4H619.7Q628 34.4 633.6 38.1Q639.1 41.9 641.9 49.2Q644.7 56.4 644.7 67.2V108H626.5V65.5Q626.5 58.8 623 54.8Q619.6 50.8 613.3 50.8Q607 50.8 603.2 54.9Q599.4 59.1 599.4 66V108H581.1V65.5Q581.1 58.8 577.7 54.8Q574.2 50.8 567.9 50.8Q561.6 50.8 557.8 54.9Q554 59.1 554 66V108Z"/></defs>
+</svg>
+
+<a class="skip-link" href="#main">
+  <span lang="en">Skip to content</span><span lang="ar">انتقل إلى المحتوى</span>
+</a>
+
+<!-- ================================================================
+     LOGO INTRO  (plays once per visit; delete this block to remove it)
+     ================================================================ -->
+<div class="intro" aria-hidden="true" data-intro>
+  <span class="brand">
+      <svg class="logo" viewBox="0 0 654 120" aria-hidden="true">
+        <path class="lm-ink d-two" pathLength="1" d="M30.57 37.11 A26 26 0 1 1 77.52 59 C70 72 44 88 28 100 L84 100"/>
+        <path class="lm-acc d-r2" pathLength="1" d="M214 20 A40 40 0 1 1 214 100 A40 40 0 1 1 214 20"/>
+        <path class="lm-gap" d="M191.59 73.68 A40 40 0 0 1 172.78 95.32"/>
+        <path class="lm-ink d-r1" pathLength="1" d="M114 60 A40 40 0 1 1 194 60 A40 40 0 1 1 114 60"/>
+        <path class="lm-gap d-top" pathLength="1" d="M176.41 46.32 A40 40 0 0 1 195.22 24.68"/>
+        <path class="lm-acc d-top" pathLength="1" d="M176.41 46.32 A40 40 0 0 1 195.22 24.68"/>
+        <use class="lm-word" href="#logo-word"/>
+      </svg>
+  </span>
+</div>
+
+<!-- ================================================================
+     SECTION: HEADER  (logo, menu, language button)
+     ================================================================ -->
+<header class="site-header" id="top">
+  <div class="container header-inner">
+
+    <a class="brand" href="#top" aria-label="200Team">
+      <svg class="logo" viewBox="0 0 654 120" aria-hidden="true">
+        <path class="lm-ink d-two" pathLength="1" d="M30.57 37.11 A26 26 0 1 1 77.52 59 C70 72 44 88 28 100 L84 100"/>
+        <path class="lm-acc d-r2" pathLength="1" d="M214 20 A40 40 0 1 1 214 100 A40 40 0 1 1 214 20"/>
+        <path class="lm-gap" d="M191.59 73.68 A40 40 0 0 1 172.78 95.32"/>
+        <path class="lm-ink d-r1" pathLength="1" d="M114 60 A40 40 0 1 1 194 60 A40 40 0 1 1 114 60"/>
+        <path class="lm-gap d-top" pathLength="1" d="M176.41 46.32 A40 40 0 0 1 195.22 24.68"/>
+        <path class="lm-acc d-top" pathLength="1" d="M176.41 46.32 A40 40 0 0 1 195.22 24.68"/>
+        <use class="lm-word" href="#logo-word"/>
+      </svg>
+    </a>
+
+    <nav class="main-nav" id="main-nav" aria-label="Main">
+      <a href="#services"><span lang="en">Services</span><span lang="ar">خدماتنا</span></a>
+      <a href="#work"><span lang="en">Work</span><span lang="ar">أعمالنا</span></a>
+      <a href="#process"><span lang="en">How we work</span><span lang="ar">منهجية العمل</span></a>
+      <a href="#testimonials"><span lang="en">Testimonials</span><span lang="ar">آراء العملاء</span></a>
+      <a href="#faq"><span lang="en">FAQ</span><span lang="ar">الأسئلة</span></a>
+      <a class="btn btn-primary nav-cta-mobile" href="#contact">
+        <span lang="en">Start a project</span><span lang="ar">ابدأ مشروعك</span>
+      </a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="lang-toggle" type="button" data-lang-toggle>
+        <span lang="en">العربية</span><span lang="ar">English</span>
+      </button>
+      <a class="btn btn-primary btn-sm header-cta" href="#contact">
+        <span lang="en">Start a project</span><span lang="ar">ابدأ مشروعك</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-controls="main-nav" aria-expanded="false" data-menu-toggle>
+        <span class="sr-only"><span lang="en">Open menu</span><span lang="ar">فتح القائمة</span></span>
+        <span class="menu-icon" aria-hidden="true"></span>
+      </button>
+    </div>
+
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ================================================================
+     SECTION: HERO  (main headline + the "200 OK" response card)
+     ================================================================ -->
+<section class="hero">
+  <div class="container hero-grid">
+
+    <div class="hero-copy">
+      <h1>
+        <span lang="en">Reliable software, built with care.</span>
+        <span lang="ar">برمجيات موثوقة، نبنيها بإتقان.</span>
+      </h1>
+      <p class="lead">
+        <span lang="en">200Team is a team of software engineers. We design and build web platforms, mobile apps and business systems for companies in the region and beyond, with clean code, clear communication and delivery on time.</span>
+        <span lang="ar">فريق 200 مجموعة من مهندسي البرمجيات، نصمّم ونبني منصات الويب وتطبيقات الجوال وأنظمة الأعمال للشركات في المنطقة وخارجها، بكود نظيف وتواصل واضح والتزام بالمواعيد.</span>
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#contact">
+          <span lang="en">Start a project</span><span lang="ar">ابدأ مشروعك</span>
+        </a>
+        <a class="btn btn-ghost" href="#work">
+          <span lang="en">See our work</span><span lang="ar">شاهد أعمالنا</span>
+        </a>
+      </div>
+      <p class="hero-note">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span lang="en">Available for new projects. We reply within 24 hours, in Arabic or English.</span>
+        <span lang="ar">متاحون لمشاريع جديدة. نرد خلال 24 ساعة بالعربية أو الإنجليزية.</span>
+      </p>
+    </div>
+
+    <!-- The response card. Edit the values on the right side of each line. -->
+    <div class="hero-visual">
+      <div class="response-card" dir="ltr" aria-label="An HTTP request to 200Team returning 200 OK">
+        <div class="rc-bar">
+          <span class="rc-method">GET</span>
+          <span class="rc-path">/api/team</span>
+          <span class="rc-status">
+            <svg class="rc-rings" viewBox="94 0 180 120" aria-hidden="true">
+              <circle cx="154" cy="60" r="40"/>
+              <circle class="acc" cx="214" cy="60" r="40"/>
+            </svg>
+            200 OK
+          </span>
+        </div>
+        <pre class="rc-body"><code><span class="ln" style="--i:0"><span class="p">{</span></span>
+<span class="ln" style="--i:1">  <span class="k"><span lang="en">"team"</span><span lang="ar">"الفريق"</span></span><span class="p">:</span> <span class="s"><span lang="en">"200Team"</span><span lang="ar">"فريق 200"</span></span><span class="p">,</span></span>
+<span class="ln" style="--i:2">  <span class="k"><span lang="en">"based_in"</span><span lang="ar">"المقر"</span></span><span class="p">:</span> <span class="s"><span lang="en">"Syria"</span><span lang="ar">"سوريا"</span></span><span class="p">,</span></span>
+<span class="ln" style="--i:3">  <span class="k"><span lang="en">"builds"</span><span lang="ar">"نبني"</span></span><span class="p">:</span> <span class="p">[</span></span>
+<span class="ln" style="--i:4">    <span class="s"><span lang="en">"Web platforms"</span><span lang="ar">"منصات ويب"</span></span><span class="p">,</span></span>
+<span class="ln" style="--i:5">    <span class="s"><span lang="en">"Mobile apps"</span><span lang="ar">"تطبيقات جوال"</span></span><span class="p">,</span></span>
+<span class="ln" style="--i:6">    <span class="s"><span lang="en">"Business systems"</span><span lang="ar">"أنظمة أعمال"</span></span><span class="p">,</span></span>
+<span class="ln" style="--i:7">    <span class="s"><span lang="en">"AI integrations"</span><span lang="ar">"حلول ذكاء اصطناعي"</span></span></span>
+<span class="ln" style="--i:8">  <span class="p">],</span></span>
+<span class="ln" style="--i:9">  <span class="k"><span lang="en">"languages"</span><span lang="ar">"اللغات"</span></span><span class="p">:</span> <span class="p">[</span><span class="s"><span lang="en">"Arabic", "English"</span><span lang="ar">"العربية", "الإنجليزية"</span></span><span class="p">],</span></span>
+<span class="ln" style="--i:10">  <span class="k"><span lang="en">"response_time"</span><span lang="ar">"وقت الرد"</span></span><span class="p">:</span> <span class="s"><span lang="en">"under 24h"</span><span lang="ar">"أقل من 24 ساعة"</span></span></span>
+<span class="ln" style="--i:11"><span class="p">}</span></span></code></pre>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================================================================
+     SECTION: SERVICES  (copy a <li class="service"> block to add one)
+     ================================================================ -->
+<section class="section" id="services">
+  <div class="container split">
+
+    <div class="section-head sticky-head">
+      <h2>
+        <span lang="en">What we build</span>
+        <span lang="ar">ماذا نبني</span>
+      </h2>
+      <p>
+        <span lang="en">We stay with you from the first idea to launch and beyond, and you work directly with the engineers building your product.</span>
+        <span lang="ar">نرافقك من الفكرة الأولى حتى الإطلاق وما بعده، وتتواصل مباشرةً مع المهندسين الذين يبنون مشروعك.</span>
+      </p>
+    </div>
+
+    <ul class="service-list">
+
+      <li class="service">
+        <span class="service-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M7 13h6M7 16h9"/></svg>
+        </span>
+        <div class="service-body">
+          <h3><span lang="en">Web platforms</span><span lang="ar">منصات الويب</span></h3>
+          <p>
+            <span lang="en">Company websites, customer portals and complete online platforms that load fast, rank well in search and are easy to keep up to date.</span>
+            <span lang="ar">مواقع للشركات وبوابات للعملاء ومنصات رقمية متكاملة، سريعة التصفح، واضحة لمحركات البحث، وسهلة التحديث.</span>
+          </p>
+        </div>
+      </li>
+
+      <li class="service">
+        <span class="service-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18h3"/></svg>
+        </span>
+        <div class="service-body">
+          <h3><span lang="en">Mobile apps</span><span lang="ar">تطبيقات الجوال</span></h3>
+          <p>
+            <span lang="en">Smooth, well-designed apps for iPhone and Android that put your service in your customers' hands and keep working on a weak connection.</span>
+            <span lang="ar">تطبيقات أنيقة وسلسة لأجهزة iPhone وAndroid، تضع خدماتك بين يدي عملائك وتعمل بكفاءة  .</span>
+          </p>
+        </div>
+      </li>
+
+      <li class="service">
+        <span class="service-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 17.5h7M17.5 14v7"/></svg>
+        </span>
+        <div class="service-body">
+          <h3><span lang="en">Business systems</span><span lang="ar">أنظمة الأعمال</span></h3>
+          <p>
+            <span lang="en">Systems for sales, inventory, bookings and resources that bring your operations into one place and replace scattered spreadsheets and manual work.</span>
+            <span lang="ar">أنظمة لإدارة المبيعات والمخزون والحجوزات والموارد، تجمع عملك في مكان واحد وتغنيك عن الجداول المتفرقة والإجراءات اليدوية.</span>
+          </p>
+        </div>
+      </li>
+
+      <li class="service">
+        <span class="service-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>
+        </span>
+        <div class="service-body">
+          <h3><span lang="en">E-commerce</span><span lang="ar">التجارة الإلكترونية</span></h3>
+          <p>
+            <span lang="en">Complete online stores in Arabic and English, with payments, order tracking and a dashboard your team can run with ease.</span>
+            <span lang="ar">متاجر إلكترونية متكاملة بالعربية والإنجليزية، تشمل الدفع وتتبّع الطلبات ولوحة تحكم يديرها فريقك بكل سهولة.</span>
+          </p>
+        </div>
+      </li>
+
+      <li class="service">
+        <span class="service-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M4 5h16v11H9.5L4 20V5z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01"/></svg>
+        </span>
+        <div class="service-body">
+          <h3><span lang="en">AI solutions</span><span lang="ar">حلول الذكاء الاصطناعي</span></h3>
+          <p>
+            <span lang="en">Assistants that understand Arabic, automation for repetitive tasks and smart search across your data, added to the systems you already use.</span>
+            <span lang="ar">مساعدات ذكية تفهم العربية، وأتمتة للمهام المتكررة، وبحث ذكي في بياناتك، تُضاف بسلاسة إلى أنظمتك الحالية.</span>
+          </p>
+        </div>
+      </li>
+
+      <li class="service">
+        <span class="service-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
+        </span>
+        <div class="service-body">
+          <h3><span lang="en">Maintenance and support</span><span lang="ar">الصيانة والدعم الفني</span></h3>
+          <p>
+            <span lang="en">We stay with you after launch, keeping your product secure, up to date and improving, under a clear support plan.</span>
+            <span lang="ar">نبقى إلى جانبك بعد الإطلاق، نحافظ على أمان منتجك واستقراره ونواصل تطويره، ضمن خطة دعم واضحة.</span>
+          </p>
+        </div>
+      </li>
+
+    </ul>
+  </div>
+</section>
+
+<!-- ================================================================
+     SECTION: WORK  (case studies with video walkthroughs)
+     Each <article class="case"> is one project. Copy it to add more.
+     ================================================================ -->
+<section class="section section-tint" id="work">
+  <div class="container">
+
+    <div class="section-head">
+      <h2>
+        <span lang="en">Selected work</span>
+        <span lang="ar">من أعمالنا</span>
+      </h2>
+      <p>
+        <span lang="en">A few projects that show how we think: start from the real problem, ship something solid, then improve it with real usage.</span>
+        <span lang="ar">مشاريع تُظهر طريقة تفكيرنا: نبدأ من المشكلة الحقيقية، نسلّم شيئاً متيناً، ثم نطوّره بناءً على الاستخدام الفعلي.</span>
+      </p>
+    </div>
+
+    <!-- Each project: a poster image that opens its video in a player.
+         Videos live in assets/video as NAME-1080.mp4 (computers) and NAME-720.mp4
+         (phones and slow connections), with NAME-poster-1280.webp / -640.webp.
+         data-video="assets/video/NAME" points the player at them. -->
+
+    <!-- Project 1 -->
+    <article class="case">
+      <div class="case-visual is-video reveal">
+        <button class="case-video" type="button"
+                data-video="assets/video/dental-plus" data-title-en="Dental Plus" data-title-ar="دنتال بلس">
+          <img src="assets/video/dental-plus-poster-1280.webp"
+               srcset="assets/video/dental-plus-poster-640.webp 640w, assets/video/dental-plus-poster-1280.webp 1280w"
+               sizes="(max-width: 960px) 100vw, 640px"
+               width="1280" height="720" loading="lazy" decoding="async" alt="">
+          <span class="case-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+          <span class="case-video-label">
+            <span lang="en">Watch the walkthrough</span><span lang="ar">شاهد العرض</span>
+            <span class="case-duration" data-always>1:09</span>
+          </span>
+          <span class="sr-only"><span lang="en">Play the Dental Plus video</span><span lang="ar">تشغيل فيديو دنتال بلس</span></span>
+        </button>
+      </div>
+      <div class="case-text">
+        <p class="case-kind"><span lang="en">Clinic management system</span><span lang="ar">نظام إدارة عيادات</span></p>
+        <h3><span lang="en">Dental Plus</span><span lang="ar">دنتال بلس</span></h3>
+        <p>
+          <span lang="en">A complete system for running a dental clinic: patient records, treatment sessions, payments and stock, with a dashboard that shows the state of the clinic at a glance.</span>
+          <span lang="ar">نظام متكامل لإدارة عيادة الأسنان: ملفات المرضى وجلسات العلاج والمدفوعات والمخزون، مع لوحة تحكم تعرض وضع العيادة بنظرة واحدة.</span>
+        </p>
+        <ul class="case-points">
+          <li><span lang="en">Dashboard with daily sessions, income and trends</span><span lang="ar">لوحة تحكم بجلسات اليوم والإيرادات والمؤشرات</span></li>
+          <li><span lang="en">Patient files with treatment history and photos</span><span lang="ar">ملف لكل مريض مع سجل العلاج والصور</span></li>
+          <li><span lang="en">Session schedule, payments and instalments</span><span lang="ar">جدول الجلسات والمدفوعات والأقساط</span></li>
+          <li><span lang="en">Stock alerts when materials run low</span><span lang="ar">تنبيهات عند نفاد مواد المخزون</span></li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- Project 2 -->
+    <article class="case">
+      <div class="case-visual is-video reveal">
+        <button class="case-video" type="button"
+                data-video="assets/video/bazar" data-title-en="Bazar" data-title-ar="بازار">
+          <img src="assets/video/bazar-poster-1280.webp"
+               srcset="assets/video/bazar-poster-640.webp 640w, assets/video/bazar-poster-1280.webp 1280w"
+               sizes="(max-width: 960px) 100vw, 640px"
+               width="1280" height="720" loading="lazy" decoding="async" alt="">
+          <span class="case-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+          <span class="case-video-label">
+            <span lang="en">Watch the walkthrough</span><span lang="ar">شاهد العرض</span>
+            <span class="case-duration" data-always>0:41</span>
+          </span>
+          <span class="sr-only"><span lang="en">Play the Bazar video</span><span lang="ar">تشغيل فيديو بازار</span></span>
+        </button>
+      </div>
+      <div class="case-text">
+        <p class="case-kind"><span lang="en">Real estate marketplace</span><span lang="ar">منصة عقارات</span></p>
+        <h3><span lang="en">Bazar</span><span lang="ar">بازار</span></h3>
+        <p>
+          <span lang="en">A marketplace website for buying, selling and renting property, farms and rest houses, plus a section for furniture and household items, where anyone can post a listing in minutes.</span>
+          <span lang="ar">موقع سوق إلكتروني لبيع وشراء واستئجار العقارات والمزارع والاستراحات، مع قسم للأثاث والأدوات المنزلية، ويمكن لأي شخص نشر إعلانه خلال دقائق.</span>
+        </p>
+        <ul class="case-points">
+          <li><span lang="en">Search by area and property type</span><span lang="ar">بحث حسب المنطقة ونوع العقار</span></li>
+          <li><span lang="en">Listing pages with photo galleries and viewing requests</span><span lang="ar">صفحات إعلانات بمعرض صور وطلب معاينة</span></li>
+          <li><span lang="en">Daily rentals for farms and rest houses</span><span lang="ar">حجز يومي للمزارع والاستراحات</span></li>
+          <li><span lang="en">Simple form to post a new listing</span><span lang="ar">نموذج سهل لإضافة إعلان جديد</span></li>
+        </ul>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ================================================================
+     SECTION: PROCESS  (4 steps)
+     ================================================================ -->
+<section class="section" id="process">
+  <div class="container">
+    <div class="section-head">
+      <h2>
+        <span lang="en">How we work</span>
+        <span lang="ar">منهجية العمل</span>
+      </h2>
+      <p>
+        <span lang="en">A clear, structured process that keeps you informed and involved at every stage.</span>
+        <span lang="ar">منهجية واضحة ومنظّمة تُبقيك على اطّلاع دائم، وتجعلك شريكاً في كل مرحلة.</span>
+      </p>
+    </div>
+
+    <ol class="steps reveal">
+      <li class="step">
+        <span class="step-num">1</span>
+        <h3><span lang="en">Discovery</span><span lang="ar">الاستكشاف</span></h3>
+        <p><span lang="en">We learn your goals and requirements, then agree with you on a clear scope and plan.</span><span lang="ar">نتعرّف على أهدافك ومتطلباتك، ثم نتفق معك على نطاق واضح وخطة عمل محددة.</span></p>
+      </li>
+      <li class="step">
+        <span class="step-num">2</span>
+        <h3><span lang="en">Design</span><span lang="ar">التصميم</span></h3>
+        <p><span lang="en">We shape the experience and the interface, and refine them with you before development begins.</span><span lang="ar">نصمّم تجربة الاستخدام والواجهات، ونطوّرها معك حتى تعتمدها قبل بدء التنفيذ.</span></p>
+      </li>
+      <li class="step">
+        <span class="step-num">3</span>
+        <h3><span lang="en">Development</span><span lang="ar">التطوير</span></h3>
+        <p><span lang="en">We build in stages, share progress with you regularly and test carefully along the way.</span><span lang="ar">ننفّذ المشروع على مراحل، ونشاركك التقدّم بانتظام، مع اختبار دقيق في كل خطوة.</span></p>
+      </li>
+      <li class="step step-final">
+        <span class="step-num">200</span>
+        <h3><span lang="en">Launch and support</span><span lang="ar">الإطلاق والدعم</span></h3>
+        <p><span lang="en">We launch with care and stay with you to support and grow the product.</span><span lang="ar">نطلق المشروع بثقة، ونبقى معك لدعمه وتطويره باستمرار.</span></p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ================================================================
+     SECTION: TESTIMONIALS  (DEMO — use REAL words from REAL clients only.
+     Copy a <figure class="review"> block to add one, or delete one.)
+     ================================================================ -->
+<section class="section section-tint" id="testimonials">
+  <div class="container">
+    <div class="section-head">
+      <h2>
+        <span lang="en">What our clients say</span>
+        <span lang="ar">آراء عملائنا</span>
+      </h2>
+      <p>
+        <span lang="en">The best measure of our work is how our clients describe it.</span>
+        <span lang="ar">أصدق ما يعبّر عن عملنا هو ما يقوله عملاؤنا عنه.</span>
+      </p>
+    </div>
+
+    <div class="review-grid">
+
+      <figure class="review">
+        <svg class="review-mark" viewBox="0 0 32 24" aria-hidden="true"><path d="M0 24V14C0 6 4.5 1.2 12 0l1.4 3.4C9 4.8 7 7.6 6.8 11H12v13H0zm18 0V14c0-8 4.5-12.8 12-14l1.4 3.4C27 4.8 25 7.6 24.8 11H30v13H18z"/></svg>
+        <blockquote>
+          <p>
+            <span lang="en">[The client's own words about the result: what changed for their business after the project. Two or three sentences.]</span>
+            <span lang="ar">[كلمات العميل نفسه عن النتيجة: ما الذي تغيّر في عمله بعد المشروع. جملتان أو ثلاث.]</span>
+          </p>
+        </blockquote>
+        <figcaption>
+          <span class="review-avatar" aria-hidden="true">A</span>
+          <span class="review-who">
+            <span class="review-name"><span lang="en">[Client name]</span><span lang="ar">[اسم العميل]</span></span>
+            <span class="review-role"><span lang="en">[Role, Company]</span><span lang="ar">[المنصب، الشركة]</span></span>
+          </span>
+        </figcaption>
+      </figure>
+
+      <figure class="review">
+        <svg class="review-mark" viewBox="0 0 32 24" aria-hidden="true"><path d="M0 24V14C0 6 4.5 1.2 12 0l1.4 3.4C9 4.8 7 7.6 6.8 11H12v13H0zm18 0V14c0-8 4.5-12.8 12-14l1.4 3.4C27 4.8 25 7.6 24.8 11H30v13H18z"/></svg>
+        <blockquote>
+          <p>
+            <span lang="en">[The client's own words about working with you: communication, clarity and meeting deadlines. Two or three sentences.]</span>
+            <span lang="ar">[كلمات العميل نفسه عن تجربة العمل معكم: التواصل والوضوح والالتزام بالمواعيد. جملتان أو ثلاث.]</span>
+          </p>
+        </blockquote>
+        <figcaption>
+          <span class="review-avatar" aria-hidden="true">B</span>
+          <span class="review-who">
+            <span class="review-name"><span lang="en">[Client name]</span><span lang="ar">[اسم العميل]</span></span>
+            <span class="review-role"><span lang="en">[Role, Company]</span><span lang="ar">[المنصب، الشركة]</span></span>
+          </span>
+        </figcaption>
+      </figure>
+
+      <figure class="review">
+        <svg class="review-mark" viewBox="0 0 32 24" aria-hidden="true"><path d="M0 24V14C0 6 4.5 1.2 12 0l1.4 3.4C9 4.8 7 7.6 6.8 11H12v13H0zm18 0V14c0-8 4.5-12.8 12-14l1.4 3.4C27 4.8 25 7.6 24.8 11H30v13H18z"/></svg>
+        <blockquote>
+          <p>
+            <span lang="en">[The client's own words about support after launch, and whether they would work with you again. Two or three sentences.]</span>
+            <span lang="ar">[كلمات العميل نفسه عن الدعم بعد الإطلاق، وهل سيعمل معكم مجدداً. جملتان أو ثلاث.]</span>
+          </p>
+        </blockquote>
+        <figcaption>
+          <span class="review-avatar" aria-hidden="true">C</span>
+          <span class="review-who">
+            <span class="review-name"><span lang="en">[Client name]</span><span lang="ar">[اسم العميل]</span></span>
+            <span class="review-role"><span lang="en">[Role, Company]</span><span lang="ar">[المنصب، الشركة]</span></span>
+          </span>
+        </figcaption>
+      </figure>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     SECTION: FAQ  (copy a <details> block to add a question)
+     ================================================================ -->
+<section class="section section-line" id="faq">
+  <div class="container split">
+    <div class="section-head sticky-head">
+      <h2>
+        <span lang="en">Questions clients ask</span>
+        <span lang="ar">أسئلة يطرحها العملاء</span>
+      </h2>
+      <p>
+        <span lang="en">Something else on your mind? Send us a message and we will answer within a day.</span>
+        <span lang="ar">لديك سؤال آخر؟ راسلنا وسنجيبك خلال يوم.</span>
+      </p>
+    </div>
+
+    <div class="faq-list">
+      <details class="faq">
+        <summary><span lang="en">Where are you based, and what hours do you work?</span><span lang="ar">أين مقركم وما هي ساعات عملكم؟</span></summary>
+        <div class="faq-answer"><p>
+          <span lang="en">We are based in Syria (GMT+3). Our working day overlaps fully with the Gulf and with most of Europe.</span>
+          <span lang="ar">مقرنا في سوريا (توقيت GMT+3). ساعات عملنا تتقاطع بالكامل مع دول الخليج ومع معظم أوروبا.</span>
+        </p></div>
+      </details>
+      <details class="faq">
+        <summary><span lang="en">How do payments work?</span><span lang="ar">كيف يتم الدفع؟</span></summary>
+        <div class="faq-answer"><p>
+          <span lang="en">A deposit before we start and the balance on delivery, both written in the contract. We accept [your payment methods].</span>
+          <span lang="ar">دفعة مقدّمة قبل البدء والباقي عند التسليم، وكلاهما مكتوب في العقد. نقبل الدفع عبر [طرق الدفع لديكم].</span>
+        </p></div>
+      </details>
+      <details class="faq">
+        <summary><span lang="en">Who owns the code? Will you sign an NDA?</span><span lang="ar">لمن تعود ملكية الكود؟ وهل توقّعون اتفاقية سرية؟</span></summary>
+        <div class="faq-answer"><p>
+          <span lang="en">You own all code and designs once the project is paid. We are happy to sign your NDA before the first call.</span>
+          <span lang="ar">تعود لك ملكية الكود والتصاميم كاملة بعد سداد قيمة المشروع. ويسعدنا توقيع اتفاقية السرية قبل أول مكالمة.</span>
+        </p></div>
+      </details>
+      <details class="faq">
+        <summary><span lang="en">How long does a typical project take?</span><span lang="ar">كم يستغرق المشروع عادةً؟</span></summary>
+        <div class="faq-answer"><p>
+          <span lang="en">A company website takes about 2 to 4 weeks. A web or mobile app usually takes 6 to 12 weeks. We confirm the timeline in the written scope.</span>
+          <span lang="ar">موقع الشركة يستغرق نحو 2 إلى 4 أسابيع، وتطبيق الويب أو الجوال عادةً من 6 إلى 12 أسبوعاً. نؤكد الجدول الزمني في وثيقة النطاق.</span>
+        </p></div>
+      </details>
+      <details class="faq">
+        <summary><span lang="en">Can you take over an existing project?</span><span lang="ar">هل يمكنكم استلام مشروع قائم؟</span></summary>
+        <div class="faq-answer"><p>
+          <span lang="en">Yes. We start with a short code review, tell you honestly what we find, then fix, extend or maintain it.</span>
+          <span lang="ar">نعم. نبدأ بمراجعة سريعة للكود ونخبرك بصراحة بما وجدنا، ثم نصلحه أو نطوّره أو نتولى صيانته.</span>
+        </p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     SECTION: CONTACT  (contact details — edit the links and text)
+     Copy a <li> inside .contact-methods to add another channel.
+     ================================================================ -->
+<section class="contact" id="contact">
+  <div class="container contact-grid">
+
+    <div class="contact-copy">
+      <h2>
+        <span lang="en">Tell us what you want to build.</span>
+        <span lang="ar">أخبرنا ماذا تريد أن تبني.</span>
+      </h2>
+      <p>
+        <span lang="en">Reach us on any of these channels with a few lines about your project. We reply within 24 hours.</span>
+        <span lang="ar">تواصل معنا عبر أي من هذه القنوات واكتب لنا بضعة أسطر عن مشروعك، وسنرد عليك خلال 24 ساعة.</span>
+      </p>
+    </div>
+
+    <ul class="contact-methods">
+      <li>
+        <a class="cm-card" href="mailto:hello@200team.tech">
+          <span class="cm-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7l8 6 8-6"/></svg></span>
+          <span class="cm-text">
+            <span class="cm-label"><span lang="en">Email</span><span lang="ar">البريد الإلكتروني</span></span>
+            <span class="cm-value" dir="ltr">hello@200team.tech</span>
+          </span>
+        </a>
+      </li>
+      <li>
+        <a class="cm-card" href="https://wa.me/[963XXXXXXXXX]" target="_blank" rel="noopener">
+          <span class="cm-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1C10.7 20 4 13.3 4 5a1 1 0 0 1 1-1z"/></svg></span>
+          <span class="cm-text">
+            <span class="cm-label"><span lang="en">WhatsApp</span><span lang="ar">واتساب</span></span>
+            <span class="cm-value" dir="ltr">[+963 XXX XXX XXX]</span>
+          </span>
+        </a>
+      </li>
+      <li>
+        <a class="cm-card" href="https://www.facebook.com/[your-page]" target="_blank" rel="noopener">
+          <span class="cm-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14.5 21v-7.5H17l.5-3h-3V8.7c0-.9.4-1.7 1.8-1.7h1.4V4.3c-.6-.1-1.6-.3-2.6-.3-2.6 0-4.1 1.6-4.1 4.4v2.1H8.5v3H11V21"/></svg></span>
+          <span class="cm-text">
+            <span class="cm-label"><span lang="en">Facebook</span><span lang="ar">فيسبوك</span></span>
+            <span class="cm-value" dir="ltr">200Team</span>
+          </span>
+        </a>
+      </li>
+      <li>
+        <a class="cm-card" href="https://www.linkedin.com/company/[your-page]" target="_blank" rel="noopener">
+          <span class="cm-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V16M8 7.8v.01M11.5 16v-5.5M11.5 13c0-1.6 1-2.6 2.4-2.6s2.1 1 2.1 2.6V16"/></svg></span>
+          <span class="cm-text">
+            <span class="cm-label"><span lang="en">LinkedIn</span><span lang="ar">لينكدإن</span></span>
+            <span class="cm-value" dir="ltr">200Team</span>
+          </span>
+        </a>
+      </li>
+    </ul>
+
+  </div>
+</section>
+
+</main>
+
+<!-- ================================================================
+     SECTION: FOOTER
+     ================================================================ -->
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a class="brand brand-reverse" href="#top" aria-label="200Team">
+        <svg class="logo" viewBox="0 0 654 120" aria-hidden="true">
+        <path class="lm-ink d-two" pathLength="1" d="M30.57 37.11 A26 26 0 1 1 77.52 59 C70 72 44 88 28 100 L84 100"/>
+        <path class="lm-acc d-r2" pathLength="1" d="M214 20 A40 40 0 1 1 214 100 A40 40 0 1 1 214 20"/>
+        <path class="lm-gap" d="M191.59 73.68 A40 40 0 0 1 172.78 95.32"/>
+        <path class="lm-ink d-r1" pathLength="1" d="M114 60 A40 40 0 1 1 194 60 A40 40 0 1 1 114 60"/>
+        <path class="lm-gap d-top" pathLength="1" d="M176.41 46.32 A40 40 0 0 1 195.22 24.68"/>
+        <path class="lm-acc d-top" pathLength="1" d="M176.41 46.32 A40 40 0 0 1 195.22 24.68"/>
+        <use class="lm-word" href="#logo-word"/>
+      </svg>
+      </a>
+      <p>
+        <span lang="en">Software engineering team, built in Syria and working worldwide.</span>
+        <span lang="ar">فريق هندسة برمجيات، من سوريا إلى العالم.</span>
+      </p>
+    </div>
+
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="#services"><span lang="en">Services</span><span lang="ar">خدماتنا</span></a>
+      <a href="#work"><span lang="en">Work</span><span lang="ar">أعمالنا</span></a>
+      <a href="#process"><span lang="en">How we work</span><span lang="ar">منهجية العمل</span></a>
+      <a href="#testimonials"><span lang="en">Testimonials</span><span lang="ar">آراء العملاء</span></a>
+      <a href="#contact"><span lang="en">Contact</span><span lang="ar">تواصل معنا</span></a>
+    </nav>
+
+    <div class="footer-bottom">
+      <p>
+        © <span data-year>2026</span>
+        <span lang="en">200Team. All rights reserved.</span>
+        <span lang="ar">فريق 200. جميع الحقوق محفوظة.</span>
+      </p>
+      <button class="lang-toggle lang-toggle-footer" type="button" data-lang-toggle>
+        <span lang="en">العربية</span><span lang="ar">English</span>
+      </button>
+    </div>
+  </div>
+</footer>
+
+<!-- ================================================================
+     VIDEO PLAYER  (opened by the project posters above)
+     ================================================================ -->
+<dialog class="video-modal" data-video-modal aria-labelledby="video-modal-title">
+  <div class="video-modal-box">
+    <div class="video-modal-bar">
+      <h2 id="video-modal-title" class="video-modal-title"></h2>
+      <button class="video-quality" type="button" data-video-quality aria-pressed="false">HD</button>
+      <button class="video-close" type="button" data-video-close>
+        <span class="sr-only"><span lang="en">Close video</span><span lang="ar">إغلاق الفيديو</span></span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="video-frame">
+      <video controls playsinline preload="none"></video>
+      <span class="video-spinner" aria-hidden="true"></span>
+    </div>
+  </div>
+</dialog>
+
+</body>
+</html>
