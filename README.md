@@ -36,7 +36,7 @@ Search `index.html` for `[` to find them all:
 - In the contact section: `[963XXXXXXXXX]` (WhatsApp, digits only in the link), `[+963 XXX XXX XXX]` (the number as shown), and `[your-page]` for Facebook and LinkedIn
 - The three client reviews: `[Client name]`, `[Role, Company]` and the bracketed text. Only publish real words from real clients, with their permission. Change the letter in each avatar circle to the client's initial. Delete any review you don't have yet; the cards fill the row either way.
 
-The FAQ answers are demo content. Change them to match your real work. The two projects (Dental Plus and Bazar) are real. To show a tech stack or client name on one, add `<ul class="tags"><li>…</li></ul>` or `<p class="case-meta">…</p>` under its feature list.
+The FAQ answers are demo content. Change them to match your real work. The three projects (Dental Plus, Bazar and Luqmat Beit) are real. To show a tech stack or client name on one, add `<ul class="tags"><li>…</li></ul>` or `<p class="case-meta">…</p>` under its feature list.
 
 ## Adding things
 
@@ -69,6 +69,8 @@ ffmpeg -i original.mp4 -vf scale=-2:720 -c:v libx264 -preset slow -crf 24 -maxra
 ffmpeg -ss 3 -i original.mp4 -frames:v 1 -vf scale=1280:-2 -quality 80 assets/video/$NAME-poster-1280.webp
 ffmpeg -ss 3 -i original.mp4 -frames:v 1 -vf scale=640:-2 -quality 80 assets/video/$NAME-poster-640.webp
 ```
+
+**Vertical (phone) videos**, like Luqmat Beit: use `scale=-2:1920` and `scale=-2:1280` in the two video commands, and add `data-portrait` to the project's `<button class="case-video">` so the player opens tall and narrow. Keep the poster 16:9 (1280×720) so the card matches the others.
 
 (`-ss 3` is the second the poster is taken from.) Then copy a project block in `index.html`, change `data-video="assets/video/NAME"`, the image file names, the titles in `data-title-en` / `data-title-ar`, and the duration shown on the card.
 

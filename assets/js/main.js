@@ -158,6 +158,7 @@
         base = btn.getAttribute("data-video");
         hd = prefersHd();
         titleEl.textContent = btn.getAttribute("data-title-" + currentLang()) || "";
+        modal.classList.toggle("is-portrait", btn.hasAttribute("data-portrait")); // vertical phone videos
         var img = btn.querySelector("img");
         video.poster = img ? (img.currentSrc || img.src) : "";
         modal.showModal();
