@@ -36,7 +36,7 @@ Search `index.html` for `[` to find them all:
 - In the contact section: `[963XXXXXXXXX]` (WhatsApp, digits only in the link), `[+963 XXX XXX XXX]` (the number as shown), and `[your-page]` for Facebook and LinkedIn
 - The three client reviews: `[Client name]`, `[Role, Company]` and the bracketed text. Only publish real words from real clients, with their permission. Change the letter in each avatar circle to the client's initial. Delete any review you don't have yet; the cards fill the row either way.
 
-The FAQ answers are demo content. Change them to match your real work. The three projects (Dental Plus, Bazar and Luqmat Beit) are real. To show a tech stack or client name on one, add `<ul class="tags"><li>…</li></ul>` or `<p class="case-meta">…</p>` under its feature list.
+The FAQ answers are demo content. Change them to match your real work. The four projects (Dental Plus, Bazar, Luqmat Beit and Edfaali) are real. To show a tech stack or client name on one, add `<ul class="tags"><li>…</li></ul>` or `<p class="case-meta">…</p>` under its feature list.
 
 ## Adding things
 
@@ -70,7 +70,7 @@ ffmpeg -ss 3 -i original.mp4 -frames:v 1 -vf scale=1280:-2 -quality 80 assets/vi
 ffmpeg -ss 3 -i original.mp4 -frames:v 1 -vf scale=640:-2 -quality 80 assets/video/$NAME-poster-640.webp
 ```
 
-**Vertical (phone) videos**, like Luqmat Beit: use `scale=-2:1920` and `scale=-2:1280` in the two video commands, and add `data-portrait` to the project's `<button class="case-video">` so the player opens tall and narrow. Keep the poster 16:9 (1280×720) so the card matches the others.
+**Vertical (phone) videos**, like Luqmat Beit and Edfaali: use `scale=-2:1920` and `scale=-2:1280` in the two video commands, and add `data-portrait` to the project's `<button class="case-video">` so the player opens tall and narrow. Keep the poster 16:9 (1280×720) so the card matches the others.
 
 (`-ss 3` is the second the poster is taken from.) Then copy a project block in `index.html`, change `data-video="assets/video/NAME"`, the image file names, the titles in `data-title-en` / `data-title-ar`, and the duration shown on the card.
 
@@ -108,7 +108,7 @@ To preview on your computer, open `index.html` in a browser. Everything, fonts i
 The site is built to load fast. In Lighthouse (Google's speed test, mobile setting) it scores 96 for performance and 100 for accessibility, best practices and SEO.
 
 - **No outside requests:** fonts are self-hosted, and there are no frameworks or trackers.
-- **Videos load only on play:** the two project posters are small WebP images (10 to 45 KB) that load lazily as you scroll, and the video files are fetched only when someone presses play.
+- **Videos load only on play:** the project posters are small WebP images (10 to 50 KB) that load lazily as you scroll, and the video files are fetched only when someone presses play.
 - **Small downloads:** about 150 KB for an English visit (most of it two font files) and about 230 KB in Arabic. Hosts like GitHub Pages compress the text files automatically.
 - **Only what's needed:** the Arabic fonts download only when Arabic is on screen, and the two fonts used at the top of the page are preloaded.
 - **Fast first paint:** the headline and text show immediately. Only the code card animates.
